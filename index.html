@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ikigai Café — Sweet sips &amp; soft bites</title>
+    <meta
+      name="description"
+      content="A cozy, pastel-pink café serving sweet sips and soft bites — ikigai, a little reason for being."
+    />
+    <meta property="og:title" content="Ikigai Café — Sweet sips &amp; soft bites" />
+    <meta
+      property="og:description"
+      content="A cozy, pastel-pink café serving sweet sips and soft bites — ikigai, a little reason for being."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Rounded display font (Fredoka) & clean readable body font (Quicksand) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- Skip link for keyboard accessibility -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ==================== 1. STICKY NAVBAR ==================== -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="#home" class="brand" aria-label="Ikigai Café Home">
+          <svg
+            class="brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M7 14C7 13.4477 7.44772 13 8 13H21C21.5523 13 22 13.4477 22 14V18.5C22 22.6421 18.6421 26 14.5 26C10.3579 26 7 22.6421 7 18.5V14Z"
+              fill="#FFE4EC"
+              stroke="#B84366"
+              stroke-width="2"
+            />
+            <path
+              d="M22 15H24C25.6569 15 27 16.3431 27 18C27 19.6569 25.6569 21 24 21H21.7"
+              stroke="#B84366"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M11.5 9.5C11.5 8 13 7.5 12.5 5.5M16.5 9.5C16.5 8 18 7.5 17.5 5.5"
+              stroke="#5EB898"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="brand-name">Ikigai</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="#home" class="nav-link is-active">Home</a></li>
+            <li><a href="#menu" class="nav-link">Menu</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#visit" class="nav-link">Visit Us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- ==================== 2. HERO SECTION ==================== -->
+      <section id="home" class="hero-section" aria-labelledby="hero-title">
+        <!-- Subtle CSS / SVG decorative sprinkles & hearts -->
+        <div class="hero-decor" aria-hidden="true">
+          <span class="sprinkle sprinkle-1"></span>
+          <span class="sprinkle sprinkle-2"></span>
+          <span class="sprinkle sprinkle-3"></span>
+          <span class="sprinkle sprinkle-4"></span>
+          <svg class="decor-heart decor-heart-1" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <svg class="decor-heart decor-heart-2" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </div>
+
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title" class="hero-title">Ikigai</h1>
+            <p class="hero-tagline">ikigai — a little reason for being 🌸</p>
+            <h2 class="hero-headline">Sweet sips &amp; soft bites</h2>
+            <p class="hero-description">
+              Small-batch floral lattes, cloud-soft pastries, and unhurried mornings in a sun-warmed pink corner.
+            </p>
+            <div class="hero-actions">
+              <a href="#menu" class="btn btn-primary">
+                <span>See the Menu</span>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M10 4.5V15.5M10 15.5L5.5 11M10 15.5L14.5 11"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Custom inline SVG café centerpiece -->
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-card-frame">
+              <svg
+                class="hero-illustration"
+                viewBox="0 0 360 320"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <!-- Soft cream halo -->
+                <circle cx="180" cy="162" r="126" fill="#FFFDF9" />
+                <circle cx="180" cy="162" r="112" fill="#FFE8F0" />
+
+                <!-- Mint & blush sprinkles around saucer -->
+                <rect x="78" y="96" width="14" height="5" rx="2.5" transform="rotate(-24 78 96)" fill="#8FD6BD" />
+                <rect x="268" y="102" width="14" height="5" rx="2.5" transform="rotate(28 268 102)" fill="#F4A4BE" />
+                <rect x="278" y="205" width="12" height="5" rx="2.5" transform="rotate(-18 278 205)" fill="#8FD6BD" />
+                <rect x="68" y="212" width="12" height="5" rx="2.5" transform="rotate(20 68 212)" fill="#F4A4BE" />
+                <circle cx="96" cy="148" r="4" fill="#F9C5D5" />
+                <circle cx="264" cy="156" r="4" fill="#B8EAD8" />
+
+                <!-- Rising steam curls -->
+                <path
+                  class="steam-curl steam-1"
+                  d="M142 104C136 90 150 82 144 68C139 56 149 48 146 40"
+                  stroke="#B84366"
+                  stroke-opacity="0.45"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  class="steam-curl steam-2"
+                  d="M180 96C174 80 188 70 182 54C178 44 185 36 183 28"
+                  stroke="#5EB898"
+                  stroke-opacity="0.65"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  class="steam-curl steam-3"
+                  d="M216 106C210 92 224 84 218 70C214 60 221 52 219 44"
+                  stroke="#B84366"
+                  stroke-opacity="0.45"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+
+                <!-- Saucer -->
+                <ellipse cx="180" cy="242" rx="96" ry="20" fill="#FFFDF9" stroke="#EBC4D2" stroke-width="3" />
+                <ellipse cx="180" cy="240" rx="64" ry="11" fill="#FDE0EA" />
+
+                <!-- Teacup handle -->
+                <path
+                  d="M242 152H258C272.359 152 284 163.641 284 178C284 192.359 272.359 204 258 204H238"
+                  stroke="#B84366"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M242 152H258C272.359 152 284 163.641 284 178C284 192.359 272.359 204 258 204H238"
+                  stroke="#FFFDF9"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+
+                <!-- Teacup body -->
+                <path
+                  d="M108 138C108 134.686 110.686 132 114 132H246C249.314 132 252 134.686 252 138V174C252 213.765 219.765 246 180 246C140.235 246 108 213.765 108 174V138Z"
+                  fill="#FFFDF9"
+                  stroke="#EBC4D2"
+                  stroke-width="3"
+                />
+
+                <!-- Foam rim -->
+                <ellipse cx="180" cy="134" rx="71" ry="15" fill="#FCE5EE" stroke="#EBC4D2" stroke-width="2.5" />
+                <ellipse cx="180" cy="134" rx="58" ry="10" fill="#F9B8CE" />
+
+                <!-- Little heart latte art -->
+                <path
+                  d="M180 140C180 140 169 133.8 169 128.5C169 125.9 171.1 124 173.6 124C175.4 124 177.2 125.1 180 127.4C182.8 125.1 184.6 124 186.4 124C188.9 124 191 125.9 191 128.5C191 133.8 180 140 180 140Z"
+                  fill="#FFFDF9"
+                />
+
+                <!-- Cute cup motif -->
+                <circle cx="154" cy="184" r="4" fill="#B84366" opacity="0.7" />
+                <circle cx="206" cy="184" r="4" fill="#B84366" opacity="0.7" />
+                <path
+                  d="M170 190C173.5 194.5 186.5 194.5 190 190"
+                  stroke="#B84366"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  opacity="0.7"
+                />
+                <ellipse cx="144" cy="192" rx="7" ry="4" fill="#F8A5C2" opacity="0.6" />
+                <ellipse cx="216" cy="192" rx="7" ry="4" fill="#F8A5C2" opacity="0.6" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. MENU SECTION ==================== -->
+      <section id="menu" class="menu-section" aria-labelledby="menu-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Freshly poured &amp; baked daily</p>
+            <h2 id="menu-heading" class="section-title">The Ikigai Menu</h2>
+            <p class="section-subtitle">
+              Six house favorites crafted with ceremonial matcha, real fruit reductions, and gentle floral notes.
+            </p>
+          </div>
+
+          <div class="menu-grid">
+            <!-- Item 1: Strawberry Matcha Latte -->
+            <article class="menu-card reveal-card">
+              <div class="menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect x="18" y="18" width="28" height="36" rx="8" fill="#FFFDF9" stroke="#E5B7C8" stroke-width="2.5" />
+                  <path d="M20 38H44V46C44 49.3137 41.3137 52 38 52H26C22.6863 52 20 49.3137 20 46V38Z" fill="#F6A4BE" />
+                  <path d="M20 26H44V38H20V26Z" fill="#B5E6CE" />
+                  <path d="M35 8L32 24" stroke="#B84366" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="28" cy="45" r="2.5" fill="#B84366" />
+                  <circle cx="37" cy="43" r="2" fill="#B84366" />
+                </svg>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-card-top">
+                  <h3 class="menu-item-name">Strawberry Matcha Latte</h3>
+                  <span class="price">$6.50</span>
+                </div>
+                <p class="menu-item-desc">
+                  House strawberry compote layered beneath oat milk and whisked Uji matcha.
+                </p>
+              </div>
+            </article>
+
+            <!-- Item 2: Rose Milk Tea -->
+            <article class="menu-card reveal-card">
+              <div class="menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect x="18" y="18" width="28" height="36" rx="8" fill="#FFE6EE" stroke="#E5B7C8" stroke-width="2.5" />
+                  <path d="M20 28H44V46C44 49.3137 41.3137 52 38 52H26C22.6863 52 20 49.3137 20 46V28Z" fill="#F7BED1" />
+                  <circle cx="26" cy="46" r="2.8" fill="#7D4E5D" />
+                  <circle cx="33" cy="47" r="2.8" fill="#7D4E5D" />
+                  <circle cx="39" cy="45" r="2.8" fill="#7D4E5D" />
+                  <path d="M36 8L33 26" stroke="#5EB898" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M28 24C29 21 34 21 35 24" stroke="#B84366" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-card-top">
+                  <h3 class="menu-item-name">Rose Milk Tea</h3>
+                  <span class="price">$5.75</span>
+                </div>
+                <p class="menu-item-desc">
+                  Fragrant Assam black tea steeped with organic rose petals, steamed milk, and brown sugar pearls.
+                </p>
+              </div>
+            </article>
+
+            <!-- Item 3: Sakura Cupcake -->
+            <article class="menu-card reveal-card">
+              <div class="menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M20 34H44L40 52H24L20 34Z" fill="#BFEAD7" stroke="#5EB898" stroke-width="2.2" stroke-linejoin="round" />
+                  <path
+                    d="M17 34C17 26.5 23 22 32 22C41 22 47 26.5 47 34C47 36.2 45 37.5 42.5 37.5C40.5 37.5 39 36.2 37 36.2C35 36.2 34 37.5 32 37.5C30 37.5 29 36.2 27 36.2C25 36.2 23.5 37.5 21.5 37.5C19 37.5 17 36.2 17 34Z"
+                    fill="#F9C5D7"
+                    stroke="#B84366"
+                    stroke-width="2.2"
+                  />
+                  <circle cx="32" cy="17" r="4.5" fill="#D95E84" />
+                  <path d="M32 13C34 10 37 9.5 38.5 10.5" stroke="#5EB898" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-card-top">
+                  <h3 class="menu-item-name">Sakura Cupcake</h3>
+                  <span class="price">$4.75</span>
+                </div>
+                <p class="menu-item-desc">
+                  Tender vanilla-almond sponge topped with cherry blossom buttercream and a candied petal.
+                </p>
+              </div>
+            </article>
+
+            <!-- Item 4: Pink Velvet Slice -->
+            <article class="menu-card reveal-card">
+              <div class="menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M14 48L50 38V50H14V48Z" fill="#FFFDF9" stroke="#E5B7C8" stroke-width="2" />
+                  <path d="M16 46V31L46 21V39L16 46Z" fill="#F29DB9" stroke="#B84366" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M16 38L46 30" stroke="#FFFDF9" stroke-width="3.5" />
+                  <path d="M16 31L46 21L38 15L16 31Z" fill="#FFE6EE" stroke="#B84366" stroke-width="2.2" stroke-linejoin="round" />
+                  <circle cx="33" cy="21" r="3" fill="#D95E84" />
+                </svg>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-card-top">
+                  <h3 class="menu-item-name">Pink Velvet Slice</h3>
+                  <span class="price">$6.25</span>
+                </div>
+                <p class="menu-item-desc">
+                  Three delicate layers of raspberry-tinted velvet cake finished with whipped mascarpone frosting.
+                </p>
+              </div>
+            </article>
+
+            <!-- Item 5: Honey Lavender Latte -->
+            <article class="menu-card reveal-card">
+              <div class="menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path
+                    d="M17 27H41V37C41 43.6274 35.6274 49 29 49C22.3726 49 17 43.6274 17 37V27Z"
+                    fill="#FFFDF9"
+                    stroke="#B84366"
+                    stroke-width="2.4"
+                  />
+                  <path d="M41 30H44.5C46.9853 30 49 32.0147 49 34.5C49 36.9853 46.9853 39 44.5 39H41" stroke="#B84366" stroke-width="2.4" />
+                  <ellipse cx="29" cy="27" rx="12" ry="4" fill="#F6D1DF" stroke="#B84366" stroke-width="2" />
+                  <path d="M24 20C23 17 26 15.5 25 12.5M32 20C31 17 34 15.5 33 12.5" stroke="#5EB898" stroke-width="2" stroke-linecap="round" />
+                  <path d="M14 53H45" stroke="#E5B7C8" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-card-top">
+                  <h3 class="menu-item-name">Honey Lavender Latte</h3>
+                  <span class="price">$5.95</span>
+                </div>
+                <p class="menu-item-desc">
+                  Velvety double espresso sweetened with wildflower honey and culinary lavender infusion.
+                </p>
+              </div>
+            </article>
+
+            <!-- Item 6: Mochi Donut -->
+            <article class="menu-card reveal-card">
+              <div class="menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="18" fill="#FBE1C8" stroke="#D98BA4" stroke-width="2.2" />
+                  <circle cx="32" cy="32" r="16" fill="#F9BDD2" />
+                  <circle cx="32" cy="32" r="6.5" fill="#FFF7F9" stroke="#D98BA4" stroke-width="2" />
+                  <rect x="24" y="19" width="6" height="2.6" rx="1.3" transform="rotate(22 24 19)" fill="#5EB898" />
+                  <rect x="37" y="21" width="6" height="2.6" rx="1.3" transform="rotate(-30 37 21)" fill="#FFFDF9" />
+                  <rect x="40" y="36" width="6" height="2.6" rx="1.3" transform="rotate(38 40 36)" fill="#5EB898" />
+                  <rect x="20" y="38" width="6" height="2.6" rx="1.3" transform="rotate(-20 20 38)" fill="#FFFDF9" />
+                </svg>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-card-top">
+                  <h3 class="menu-item-name">Mochi Donut</h3>
+                  <span class="price">$4.25</span>
+                </div>
+                <p class="menu-item-desc">
+                  Chewy-crisp ring of sweet rice flour dipped in strawberry glaze with mint sugar sprinkles.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. ABOUT SECTION ==================== -->
+      <section id="about" class="about-section" aria-labelledby="about-heading">
+        <div class="container about-layout">
+          <div class="about-visual" aria-hidden="true">
+            <div class="about-vignette">
+              <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="18" y="18" width="224" height="184" rx="28" fill="#FFFDF9" stroke="#F0CCD9" stroke-width="2.5" />
+                <circle cx="130" cy="108" r="64" fill="#FFEAF1" />
+                <!-- Stylized sakura blossom -->
+                <g transform="translate(130 108)">
+                  <path d="M0 -42C12 -32 14 -14 0 -4C-14 -14 -12 -32 0 -42Z" fill="#F9BDD2" stroke="#B84366" stroke-width="2" />
+                  <path d="M40 -13C34 2 18 9 4 0C9 -16 26 -22 40 -13Z" fill="#F9BDD2" stroke="#B84366" stroke-width="2" />
+                  <path d="M25 34C9 33 -1 20 3 4C19 4 30 18 25 34Z" fill="#F9BDD2" stroke="#B84366" stroke-width="2" />
+                  <path d="M-25 34C-30 18 -19 4 -3 4C1 20 -9 33 -25 34Z" fill="#F9BDD2" stroke="#B84366" stroke-width="2" />
+                  <path d="M-40 -13C-26 -22 -9 -16 -4 0C-18 9 -34 2 -40 -13Z" fill="#F9BDD2" stroke="#B84366" stroke-width="2" />
+                  <circle cx="0" cy="0" r="8" fill="#B5E6CE" stroke="#5EB898" stroke-width="2" />
+                </g>
+                <circle cx="58" cy="56" r="5" fill="#B5E6CE" />
+                <circle cx="204" cy="162" r="6" fill="#F9C5D7" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="about-copy">
+            <p class="section-kicker">Our cozy corner</p>
+            <h2 id="about-heading" class="section-title">A quiet pause in pastel pink</h2>
+            <p class="about-paragraph">
+              Tucked onto a tree-lined street with sunlight spilling across terrazzo tables, Ikigai was created as a
+              gentle refuge from hurried mornings. Soft indie acoustics hum overhead while fresh strawberry purée simmers
+              in the kitchen and ceremonial matcha is whisked to order behind our blush-pink counter.
+            </p>
+            <p class="about-paragraph">
+              Whether you bring a paperback for an afternoon latte or stop in for a warm mochi donut with a friend, we
+              believe joy lives in the smallest rituals—a comforting cup, a sweet bite, and a little moment that feels
+              entirely yours.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. VISIT US SECTION ==================== -->
+      <section id="visit" class="visit-section" aria-labelledby="visit-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Drop by or say hello</p>
+            <h2 id="visit-heading" class="section-title">Visit Us</h2>
+            <p class="section-subtitle">
+              We save the sunniest window seat for early risers and afternoon daydreamers alike.
+            </p>
+          </div>
+
+          <div class="visit-grid">
+            <div class="visit-details-card">
+              <div class="detail-block">
+                <h3 class="detail-heading">Address</h3>
+                <address class="detail-text">
+                  214 Blossom Lane, Suite B<br />
+                  Maplewood, OR 97209
+                </address>
+              </div>
+
+              <div class="detail-block">
+                <h3 class="detail-heading">Opening Hours</h3>
+                <dl class="hours-list">
+                  <div class="hours-row">
+                    <dt>Tuesday – Friday</dt>
+                    <dd>7:30 AM – 6:00 PM</dd>
+                  </div>
+                  <div class="hours-row">
+                    <dt>Saturday – Sunday</dt>
+                    <dd>8:30 AM – 7:00 PM</dd>
+                  </div>
+                  <div class="hours-row">
+                    <dt>Monday</dt>
+                    <dd>Closed for baking prep</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <h3 class="detail-heading">Send us a note</h3>
+              <form id="contact-form" class="contact-form" novalidate>
+                <div class="form-field">
+                  <label for="contact-name">Name</label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    placeholder="Mina Sato"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-email">Email</label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    placeholder="mina@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-message">Message</label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="4"
+                    placeholder="Ask about custom cupcake boxes, seating, or seasonal drinks..."
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Send Message</button>
+                </div>
+
+                <p
+                  id="form-status"
+                  class="form-status"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== 6. FOOTER ==================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">© 2026 Ikigai Café</p>
+        <span class="version-badge" aria-label="Site version 1.0">v1.0</span>
+      </div>
+    </footer>
+  </body>
+</html>

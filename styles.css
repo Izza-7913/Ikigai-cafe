@@ -1,35 +1,40 @@
 /* ==========================================================================
-   Ikigai Café — Stylesheet
+   Ikigai Café — Holiday Edition Stylesheet
    All colors are defined as CSS custom properties in :root for easy theming.
    ========================================================================== */
 
 :root {
-  /* Color Palette — Blush Pink, Cream, Soft Rose & Mint Accent */
-  --color-bg-cream: #fff9fa;
-  --color-bg-blush: #fff0f4;
-  --color-bg-blush-deep: #ffe3ec;
-  --color-surface: #fffdf9;
-  --color-surface-tint: #fff5f8;
+  /* Color Palette — Soft Festive Christmas: Deep Red, Pine Green, Cream & Gold */
+  --color-bg-cream: #fffdf8;
+  --color-bg-pine-soft: #eef5f0;
+  --color-bg-gold-soft: #fbf2d6;
+  --color-surface: #ffffff;
+  --color-surface-tint: #faf6ee;
 
-  --color-rose-primary: #b84366;
-  --color-rose-primary-hover: #9f3555;
-  --color-rose-soft: #f4a4be;
-  --color-rose-pale: #f9c5d7;
-  --color-rose-border: #f0ccd9;
+  --color-red-primary: #a62c38;
+  --color-red-primary-hover: #89212c;
+  --color-red-soft: #e3979e;
+  --color-red-pale: #fae8ea;
+  --color-border-warm: #e5d5b8;
 
-  --color-mint-accent: #a8e6cf;
-  --color-mint-soft: #dff7ed;
-  --color-mint-deep: #246850;
-  --color-mint-line: #5eb898;
+  --color-pine-deep: #245943;
+  --color-pine-mid: #2e6f54;
+  --color-pine-soft: #d9ede2;
+  --color-pine-border: #b8dac6;
 
-  --color-text-main: #4a2e35;
-  --color-text-muted: #725059;
+  --color-gold-accent: #d4a441;
+  --color-gold-deep: #7a540b;
+  --color-gold-soft: #fbf2d6;
+
+  --color-text-main: #352324;
+  --color-text-muted: #664c4e;
   --color-text-light: #ffffff;
 
-  --color-shadow: rgba(184, 67, 102, 0.1);
-  --color-shadow-strong: rgba(184, 67, 102, 0.16);
-  --color-header-bg: rgba(255, 249, 250, 0.9);
-  --color-focus-ring: rgba(184, 67, 102, 0.35);
+  --color-snow-flake: rgba(255, 253, 248, 0.85);
+  --color-shadow: rgba(53, 35, 36, 0.08);
+  --color-shadow-strong: rgba(166, 44, 56, 0.14);
+  --color-header-bg: rgba(255, 253, 248, 0.92);
+  --color-focus-ring: rgba(166, 44, 56, 0.35);
 
   /* Typography */
   --font-display: "Fredoka", "Quicksand", sans-serif;
@@ -40,7 +45,7 @@
   --radius-md: 20px;
   --radius-lg: 28px;
   --radius-pill: 999px;
-  --container-max: 1120px;
+  --container-max: 1160px;
   --header-height: 70px;
 }
 
@@ -108,7 +113,7 @@ ul {
   left: -9999px;
   top: 0;
   padding: 0.75rem 1.25rem;
-  background-color: var(--color-rose-primary);
+  background-color: var(--color-red-primary);
   color: var(--color-text-light);
   border-radius: var(--radius-sm);
   font-weight: 700;
@@ -120,6 +125,81 @@ ul {
   top: 1rem;
 }
 
+/* ==================== FALLING SNOW CANVAS ==================== */
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 95;
+}
+
+/* ==================== HOLIDAY ANNOUNCEMENT BAR ==================== */
+.announcement-bar {
+  background-color: var(--color-pine-deep);
+  color: var(--color-text-light);
+  border-bottom: 2px solid var(--color-gold-accent);
+  position: relative;
+  z-index: 105;
+}
+
+.announcement-bar.is-dismissed {
+  display: none;
+}
+
+.announcement-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  position: relative;
+}
+
+.announcement-text {
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+  padding-right: 2.25rem;
+}
+
+.promo-code {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-gold-soft);
+  color: var(--color-gold-deep);
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+.announcement-close {
+  position: absolute;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-pine-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-pine-mid);
+  color: var(--color-text-light);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.announcement-close:hover {
+  background-color: var(--color-red-primary);
+}
+
 /* ==================== 1. STICKY NAVBAR ==================== */
 .site-header {
   position: sticky;
@@ -129,7 +209,7 @@ ul {
   background-color: var(--color-header-bg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--color-rose-border);
+  border-bottom: 1px solid var(--color-border-warm);
 }
 
 .header-inner {
@@ -147,7 +227,7 @@ ul {
   font-family: var(--font-display);
   font-size: 1.45rem;
   font-weight: 700;
-  color: var(--color-rose-primary);
+  color: var(--color-red-primary);
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -166,7 +246,7 @@ ul {
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--color-rose-border);
+  border: 1px solid var(--color-border-warm);
   border-radius: var(--radius-sm);
   background-color: var(--color-surface);
   cursor: pointer;
@@ -174,14 +254,14 @@ ul {
 }
 
 .nav-toggle:hover {
-  background-color: var(--color-bg-blush);
+  background-color: var(--color-bg-pine-soft);
 }
 
 .nav-toggle-bar {
   width: 20px;
   height: 2.5px;
   border-radius: var(--radius-pill);
-  background-color: var(--color-rose-primary);
+  background-color: var(--color-red-primary);
   transition: transform 200ms ease, opacity 200ms ease;
 }
 
@@ -192,7 +272,7 @@ ul {
   left: 0;
   right: 0;
   background-color: var(--color-surface);
-  border-bottom: 1px solid var(--color-rose-border);
+  border-bottom: 1px solid var(--color-border-warm);
   box-shadow: 0 12px 24px var(--color-shadow);
   padding: 0.75rem 1.25rem 1rem;
 }
@@ -219,17 +299,17 @@ ul {
 }
 
 .nav-link:hover {
-  color: var(--color-rose-primary);
-  background-color: var(--color-bg-blush);
+  color: var(--color-red-primary);
+  background-color: var(--color-red-pale);
 }
 
 .nav-link.is-active {
-  color: var(--color-rose-primary);
-  background-color: var(--color-bg-blush);
+  color: var(--color-pine-deep);
+  background-color: var(--color-pine-soft);
   font-weight: 700;
 }
 
-/* ==================== BUTTONS ==================== */
+/* ==================== BUTTONS (WITH CANDY-CANE STRIPES) ==================== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -251,13 +331,28 @@ ul {
 }
 
 .btn-primary {
-  background-color: var(--color-rose-primary);
+  border: 3px solid transparent;
+  background:
+    linear-gradient(var(--color-red-primary), var(--color-red-primary)) padding-box,
+    repeating-linear-gradient(
+        135deg,
+        var(--color-red-primary) 0 7px,
+        var(--color-surface) 7px 14px
+      )
+      border-box;
   color: var(--color-text-light);
   box-shadow: 0 8px 20px var(--color-shadow);
 }
 
 .btn-primary:hover {
-  background-color: var(--color-rose-primary-hover);
+  background:
+    linear-gradient(var(--color-red-primary-hover), var(--color-red-primary-hover)) padding-box,
+    repeating-linear-gradient(
+        135deg,
+        var(--color-red-primary-hover) 0 7px,
+        var(--color-gold-soft) 7px 14px
+      )
+      border-box;
   transform: translateY(-2px);
   box-shadow: 0 12px 24px var(--color-shadow-strong);
 }
@@ -276,7 +371,7 @@ ul {
 .section-kicker {
   font-size: 0.92rem;
   font-weight: 700;
-  color: var(--color-mint-deep);
+  color: var(--color-pine-deep);
   margin-bottom: 0.45rem;
 }
 
@@ -297,8 +392,13 @@ ul {
   position: relative;
   overflow: hidden;
   padding: 4rem 0 4.5rem;
-  background: linear-gradient(165deg, var(--color-bg-blush) 0%, var(--color-bg-cream) 65%, var(--color-mint-soft) 100%);
-  border-bottom: 1px solid var(--color-rose-border);
+  background: linear-gradient(
+    165deg,
+    var(--color-red-pale) 0%,
+    var(--color-bg-cream) 55%,
+    var(--color-bg-pine-soft) 100%
+  );
+  border-bottom: 1px solid var(--color-border-warm);
 }
 
 .hero-decor {
@@ -319,51 +419,51 @@ ul {
 .sprinkle-1 {
   top: 16%;
   left: 7%;
-  background-color: var(--color-mint-accent);
+  background-color: var(--color-pine-deep);
   transform: rotate(-22deg);
 }
 
 .sprinkle-2 {
   top: 24%;
   right: 10%;
-  background-color: var(--color-rose-soft);
+  background-color: var(--color-red-soft);
   transform: rotate(28deg);
 }
 
 .sprinkle-3 {
   bottom: 18%;
   left: 14%;
-  background-color: var(--color-rose-pale);
+  background-color: var(--color-gold-accent);
   transform: rotate(15deg);
 }
 
 .sprinkle-4 {
   bottom: 14%;
   right: 7%;
-  background-color: var(--color-mint-accent);
+  background-color: var(--color-pine-mid);
   transform: rotate(-30deg);
 }
 
-.decor-heart {
+.decor-snowflake {
   position: absolute;
-  width: 22px;
-  height: 22px;
-  color: var(--color-rose-soft);
-  opacity: 0.45;
+  width: 24px;
+  height: 24px;
+  color: var(--color-gold-accent);
+  opacity: 0.55;
 }
 
-.decor-heart-1 {
+.decor-snowflake-1 {
   top: 14%;
   left: 44%;
   transform: rotate(-12deg);
 }
 
-.decor-heart-2 {
+.decor-snowflake-2 {
   bottom: 18%;
   left: 48%;
-  width: 16px;
-  height: 16px;
-  color: var(--color-mint-line);
+  width: 18px;
+  height: 18px;
+  color: var(--color-pine-mid);
   transform: rotate(16deg);
 }
 
@@ -383,7 +483,7 @@ ul {
 .hero-title {
   font-size: clamp(3rem, 7vw, 4.75rem);
   font-weight: 700;
-  color: var(--color-rose-primary);
+  color: var(--color-red-primary);
   letter-spacing: -0.02em;
   line-height: 1.05;
 }
@@ -425,7 +525,7 @@ ul {
   max-width: 360px;
   padding: 1.25rem;
   background-color: var(--color-surface);
-  border: 1px solid var(--color-rose-border);
+  border: 1px solid var(--color-border-warm);
   border-radius: var(--radius-lg);
   box-shadow: 0 18px 36px var(--color-shadow);
 }
@@ -475,12 +575,13 @@ ul {
 }
 
 .menu-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 1rem;
   padding: 1.5rem;
   background-color: var(--color-surface);
-  border: 1px solid var(--color-rose-border);
+  border: 1px solid var(--color-border-warm);
   border-radius: var(--radius-md);
   box-shadow: 0 10px 24px var(--color-shadow);
   transition:
@@ -492,6 +593,34 @@ ul {
 .menu-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 16px 30px var(--color-shadow-strong);
+}
+
+.deal-ribbon {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-red-primary);
+  color: var(--color-text-light);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.new-badge {
+  position: absolute;
+  top: 3.15rem;
+  right: 1.15rem;
+  padding: 0.16rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-gold-soft);
+  border: 1px solid var(--color-gold-accent);
+  color: var(--color-gold-deep);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
 /* Scroll reveal state prepared by JS */
@@ -510,7 +639,7 @@ ul {
   height: 64px;
   padding: 0.5rem;
   border-radius: var(--radius-sm);
-  background-color: var(--color-bg-blush);
+  background-color: var(--color-bg-pine-soft);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -532,21 +661,36 @@ ul {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .menu-item-name {
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   font-weight: 600;
+}
+
+.price-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.price-original {
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  text-decoration: line-through;
 }
 
 .price {
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--color-rose-primary);
-  background-color: var(--color-bg-blush);
+  color: var(--color-red-primary);
+  background-color: var(--color-red-pale);
   padding: 0.2rem 0.65rem;
   border-radius: var(--radius-pill);
   white-space: nowrap;
@@ -555,15 +699,66 @@ ul {
 
 .menu-item-desc {
   color: var(--color-text-muted);
-  font-size: 0.97rem;
+  font-size: 0.96rem;
+}
+
+/* Holiday Combo Banner */
+.holiday-combo-banner {
+  margin-top: 2.25rem;
+  padding: 1.35rem 1.75rem;
+  background: linear-gradient(135deg, var(--color-gold-soft) 0%, var(--color-surface) 60%, var(--color-bg-pine-soft) 100%);
+  border: 1.5px solid var(--color-gold-accent);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 26px var(--color-shadow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.combo-icon {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.combo-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.combo-copy {
+  flex: 1 1 240px;
+}
+
+.combo-label {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-pine-deep);
+  margin-bottom: 0.15rem;
+}
+
+.combo-text {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.combo-cta {
+  flex-shrink: 0;
 }
 
 /* ==================== 4. ABOUT SECTION ==================== */
 .about-section {
   padding: 5rem 0;
-  background-color: var(--color-bg-blush);
-  border-top: 1px solid var(--color-rose-border);
-  border-bottom: 1px solid var(--color-rose-border);
+  background-color: var(--color-bg-pine-soft);
+  border-top: 1px solid var(--color-pine-border);
+  border-bottom: 1px solid var(--color-pine-border);
 }
 
 .about-layout {
@@ -616,7 +811,7 @@ ul {
 .contact-card {
   padding: 1.75rem;
   background-color: var(--color-surface);
-  border: 1px solid var(--color-rose-border);
+  border: 1px solid var(--color-border-warm);
   border-radius: var(--radius-md);
   box-shadow: 0 10px 24px var(--color-shadow);
 }
@@ -630,7 +825,7 @@ ul {
 .detail-heading {
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--color-rose-primary);
+  color: var(--color-red-primary);
   margin-bottom: 0.65rem;
 }
 
@@ -652,7 +847,7 @@ ul {
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 0.55rem;
-  border-bottom: 1px dashed var(--color-rose-border);
+  border-bottom: 1px dashed var(--color-border-warm);
   font-size: 0.98rem;
 }
 
@@ -671,6 +866,16 @@ ul {
   color: var(--color-text-muted);
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+.holiday-hours-note {
+  margin-top: 1rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-gold-soft);
+  border: 1px solid var(--color-gold-accent);
+  color: var(--color-text-main);
+  font-size: 0.93rem;
 }
 
 .contact-form {
@@ -700,7 +905,7 @@ ul {
   font-weight: 500;
   color: var(--color-text-main);
   background-color: var(--color-surface-tint);
-  border: 1.5px solid var(--color-rose-border);
+  border: 1.5px solid var(--color-border-warm);
   border-radius: var(--radius-sm);
   transition: border-color 180ms ease, background-color 180ms ease;
 }
@@ -708,7 +913,7 @@ ul {
 .form-field input:focus,
 .form-field textarea:focus {
   outline: none;
-  border-color: var(--color-rose-primary);
+  border-color: var(--color-red-primary);
   background-color: var(--color-surface);
   box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
@@ -726,25 +931,25 @@ ul {
   min-height: 1.5em;
   font-weight: 700;
   font-size: 0.98rem;
-  color: var(--color-mint-deep);
+  color: var(--color-pine-deep);
 }
 
 .form-status.is-error {
-  color: var(--color-rose-primary);
+  color: var(--color-red-primary);
 }
 
 .form-status.is-success {
   padding: 0.7rem 1rem;
   border-radius: var(--radius-sm);
-  background-color: var(--color-mint-soft);
-  color: var(--color-mint-deep);
+  background-color: var(--color-pine-soft);
+  color: var(--color-pine-deep);
 }
 
 /* ==================== 6. FOOTER ==================== */
 .site-footer {
   padding: 2rem 0;
-  background-color: var(--color-bg-blush);
-  border-top: 1px solid var(--color-rose-border);
+  background-color: var(--color-bg-pine-soft);
+  border-top: 1px solid var(--color-pine-border);
 }
 
 .footer-inner {
@@ -762,11 +967,11 @@ ul {
 
 .version-badge {
   display: inline-block;
-  padding: 0.2rem 0.65rem;
+  padding: 0.25rem 0.75rem;
   border-radius: var(--radius-pill);
-  background-color: var(--color-mint-soft);
-  border: 1px solid var(--color-mint-accent);
-  color: var(--color-mint-deep);
+  background-color: var(--color-gold-soft);
+  border: 1px solid var(--color-gold-accent);
+  color: var(--color-gold-deep);
   font-family: var(--font-display);
   font-size: 0.85rem;
   font-weight: 600;
@@ -827,8 +1032,8 @@ ul {
   }
 
   .menu-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.75rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.35rem;
   }
 
   .about-layout {
@@ -846,6 +1051,10 @@ ul {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .snow-canvas {
+    display: none;
   }
 
   .steam-curl {

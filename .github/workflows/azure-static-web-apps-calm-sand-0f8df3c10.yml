@@ -14,6 +14,9 @@ jobs:
     if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
     runs-on: ubuntu-latest
     name: Build and Deploy Job
+    # Added for smoke tests: share the URL Azure just deployed (preview or production)
+    outputs:
+      site_url: ${{ steps.builddeploy.outputs.static_web_app_url }}
     steps:
       - uses: actions/checkout@v3
         with:
@@ -32,6 +35,100 @@ jobs:
           api_location: "" # Api source code path - optional
           output_location: "/" # Built app content directory - optional
           ###### End of Repository/Build Configurations ######
+
+  smoke_tests_job:
+    # Quality gate: test the site Azure just deployed. On a PR this is the
+    # staging preview (blocks merging if it fails); on main it verifies production.
+    needs: build_and_deploy_job
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
+    runs-on: ubuntu-latest
+    name: Smoke Tests
+    permissions:
+      contents: read
+      pull-requests: write # to post the results comment on the PR
+    env:
+      BASE_URL: ${{ needs.build_and_deploy_job.outputs.site_url }}
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+
+      - name: Install test dependencies
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Wait for the deployed site to respond
+        run: |
+          echo "Testing: $BASE_URL"
+          for i in $(seq 1 20); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$BASE_URL/") || true
+            [ "$code" = "200" ] && echo "Site is up (HTTP 200)" && exit 0
+            echo "Attempt $i: HTTP $code, retrying in 6s..."; sleep 6
+          done
+          echo "Site did not respond with 200 in time"; exit 1
+
+      - name: Run smoke tests
+        run: npx playwright test
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-test-report
+          path: |
+            tests/playwright-report/
+            tests/test-results/
+          retention-days: 14
+
+      - name: Publish results (job summary + PR comment)
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const url = process.env.BASE_URL;
+            const isPR = context.eventName === 'pull_request';
+            const env = isPR ? `staging preview for PR #${context.issue.number}` : 'production';
+            let body;
+            try {
+              const r = JSON.parse(fs.readFileSync('tests/results.json', 'utf8'));
+              const s = r.stats;
+              const failed = [];
+              const walk = (suite) => {
+                (suite.suites || []).forEach(walk);
+                (suite.specs || []).forEach((spec) => spec.tests.forEach((t) => {
+                  if (t.status === 'unexpected') failed.push(`- ❌ [${t.projectName}] ${spec.title}`);
+                }));
+              };
+              r.suites.forEach(walk);
+              const ok = s.unexpected === 0;
+              body = [
+                `### ${ok ? '✅' : '❌'} Ikigai Café smoke tests ${ok ? 'passed' : 'FAILED'}`,
+                `Tested the **${env}**: ${url}`,
+                '',
+                '| Passed | Failed | Skipped | Flaky | Duration |',
+                '|---|---|---|---|---|',
+                `| ${s.expected} | ${s.unexpected} | ${s.skipped} | ${s.flaky} | ${(s.duration / 1000).toFixed(1)}s |`,
+                '',
+                'Checks on desktop and mobile: page loads with no JS errors or missing files, menu items and prices, navigation links, mobile menu, contact form validation, promo bar dismiss (if present).',
+                failed.length ? `\n**Failures:**\n${failed.join('\n')}` : '',
+                `\nFull report: download **smoke-test-report** from the [workflow run](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}).`,
+              ].join('\n');
+            } catch (e) {
+              body = `### ❌ Ikigai Café smoke tests did not run\nCould not read test results for ${url}. See the [workflow run](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}).`;
+            }
+            await core.summary.addRaw(body).write();
+            if (isPR) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+            }
 
   close_pull_request_job:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'

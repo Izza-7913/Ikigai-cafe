@@ -1,0 +1,47 @@
+:root {
+  --bg: #faf6f0;
+  --ink: #2b2118;
+  --muted: #7a6a5c;
+  --card: #ffffff;
+  --line: #e8ded2;
+  --accent: #8b3a2b;
+  --ok: #2f7d4f;
+  --bad: #b3261e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+.top, main { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+.top { padding-top: 2rem; }
+.back { color: var(--accent); text-decoration: none; font-weight: 600; }
+h1 { margin: 0.75rem 0 0.25rem; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+h2 { margin-top: 2.5rem; font-size: 1.25rem; }
+.lede { color: var(--muted); max-width: 60ch; margin: 0 0 1.5rem; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; color: var(--muted); font-size: 0.9rem; }
+button {
+  background: var(--accent); color: #fff; border: 0; border-radius: 999px;
+  padding: 0.45rem 1.1rem; font: inherit; font-weight: 600; cursor: pointer;
+}
+button:hover { filter: brightness(1.1); }
+.error { background: #fde8e6; color: var(--bad); border: 1px solid #f3c1bc; padding: 0.75rem 1rem; border-radius: 10px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem; }
+.tile-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.tile-value { font-size: 2rem; font-weight: 700; margin: 0.2rem 0; font-variant-numeric: tabular-nums; }
+.tile-note { font-size: 0.85rem; color: var(--muted); }
+.table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td a { color: var(--accent); font-family: ui-monospace, monospace; }
+.status.ok { color: var(--ok); font-weight: 600; }
+.status.bad { color: var(--bad); font-weight: 600; }
+.defs { margin: 2rem 0 3rem; color: var(--muted); }
+.defs summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+code { background: #f1e9df; padding: 0 0.3rem; border-radius: 4px; }

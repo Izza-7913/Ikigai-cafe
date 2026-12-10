@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Ikigai Café · How we ship</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/metrics/metrics.css">
+
+  <!-- Holiday Edition theme alignment for the metrics page -->
+  <style>
+    :root {
+      --color-bg-cream: #fffdf8;
+      --color-bg-pine-soft: #eef5f0;
+      --color-gold-soft: #fbf2d6;
+      --color-surface: #ffffff;
+      --color-surface-tint: #faf6ee;
+
+      --color-red-primary: #a62c38;
+      --color-red-primary-hover: #89212c;
+      --color-red-soft: #e3979e;
+      --color-red-pale: #fae8ea;
+      --color-border-warm: #e5d5b8;
+
+      --color-pine-deep: #245943;
+      --color-pine-mid: #2e6f54;
+      --color-pine-soft: #d9ede2;
+      --color-pine-border: #b8dac6;
+
+      --color-gold-accent: #d4a441;
+      --color-gold-deep: #7a540b;
+
+      --color-text-main: #352324;
+      --color-text-muted: #664c4e;
+      --color-text-light: #ffffff;
+
+      --color-shadow: rgba(53, 35, 36, 0.08);
+      --color-shadow-strong: rgba(166, 44, 56, 0.14);
+      --color-header-bg: rgba(255, 253, 248, 0.92);
+      --color-focus-ring: rgba(166, 44, 56, 0.35);
+
+      --font-display: "Fredoka", "Quicksand", sans-serif;
+      --font-body: "Quicksand", system-ui, -apple-system, sans-serif;
+      --container-max: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--color-text-main);
+      background-color: var(--color-bg-cream);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      color: var(--color-text-main);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-focus-ring);
+      outline-offset: 3px;
+    }
+
+    /* Non-blocking snow canvas */
+    .snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 95;
+    }
+
+    /* Soft background sprinkles & snowflakes */
+    .decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .decor .sprinkle {
+      position: absolute;
+      width: 18px;
+      height: 7px;
+      border-radius: 999px;
+      opacity: 0.45;
+    }
+
+    .decor .s1 { top: 18%; left: 5%; background: var(--color-pine-deep); transform: rotate(-22deg); }
+    .decor .s2 { top: 28%; right: 6%; background: var(--color-red-soft); transform: rotate(28deg); }
+    .decor .s3 { bottom: 20%; left: 8%; background: var(--color-gold-accent); transform: rotate(15deg); }
+    .decor .s4 { bottom: 14%; right: 7%; background: var(--color-pine-mid); transform: rotate(-30deg); }
+
+    .decor .flake {
+      position: absolute;
+      color: var(--color-gold-accent);
+      opacity: 0.45;
+      font-size: 1.25rem;
+    }
+
+    .decor .f1 { top: 14%; right: 20%; }
+    .decor .f2 { top: 52%; left: 3%; color: var(--color-pine-mid); }
+    .decor .f3 { bottom: 26%; right: 12%; }
+
+    /* Header & Sticky Topbar */
+    header.top {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(
+        165deg,
+        var(--color-red-pale) 0%,
+        var(--color-bg-cream) 55%,
+        var(--color-bg-pine-soft) 100%
+      );
+      border-bottom: 1px solid var(--color-border-warm);
+    }
+
+    .topbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--color-header-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--color-border-warm);
+    }
+
+    .topbar {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--color-red-primary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      background-color: var(--color-pine-soft);
+      border: 1px solid var(--color-pine-border);
+      color: var(--color-pine-deep);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .back:hover {
+      background-color: var(--color-pine-deep);
+      color: var(--color-text-light);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 3rem 1.5rem 3.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .hero {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 3rem;
+        padding: 3.75rem 1.5rem 4rem;
+      }
+    }
+
+    .kicker {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--color-pine-deep);
+      margin: 0 0 0.4rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 4.8vw, 3.35rem);
+      font-weight: 700;
+      color: var(--color-red-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .tagline {
+      margin: 0.35rem 0 0;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
+    .lede {
+      margin: 1rem 0 0;
+      max-width: 60ch;
+      font-size: 1.03rem;
+      color: var(--color-text-muted);
+    }
+
+    .journey {
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .journey li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border-warm);
+      box-shadow: 0 6px 14px var(--color-shadow);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--color-text-main);
+    }
+
+    .hero-visual-card {
+      max-width: 300px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.1rem;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border-warm);
+      border-radius: 28px;
+      box-shadow: 0 18px 36px var(--color-shadow);
+    }
+
+    .hero-visual-card svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .steam-curl {
+      animation: gentle-steam 3.6s ease-in-out infinite;
+    }
+
+    .steam-2 { animation-delay: 0.6s; }
+    .steam-3 { animation-delay: 1.2s; }
+
+    @keyframes gentle-steam {
+      0%, 100% { transform: translateY(0); opacity: 0.55; }
+      50% { transform: translateY(-4px); opacity: 0.9; }
+    }
+
+    /* Main Content */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 2.75rem 1.5rem 4rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      padding: 0.9rem 1.25rem;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border-warm);
+      border-radius: 20px;
+      box-shadow: 0 8px 20px var(--color-shadow);
+    }
+
+    #updated {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
+    /* Candy-cane striped border on Refresh button */
+    #refresh {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.35rem;
+      min-height: 42px;
+      border-radius: 999px;
+      border: 3px solid transparent;
+      background:
+        linear-gradient(var(--color-red-primary), var(--color-red-primary)) padding-box,
+        repeating-linear-gradient(
+          135deg,
+          var(--color-red-primary) 0 7px,
+          var(--color-surface) 7px 14px
+        ) border-box;
+      color: var(--color-text-light);
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 16px var(--color-shadow);
+      transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease;
+    }
+
+    #refresh:hover {
+      background:
+        linear-gradient(var(--color-red-primary-hover), var(--color-red-primary-hover)) padding-box,
+        repeating-linear-gradient(
+          135deg,
+          var(--color-red-primary-hover) 0 7px,
+          var(--color-gold-soft) 7px 14px
+        ) border-box;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px var(--color-shadow-strong);
+    }
+
+    .error {
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      border-radius: 16px;
+      background-color: var(--color-red-pale);
+      border: 1px solid var(--color-red-soft);
+      color: var(--color-red-primary);
+      font-weight: 700;
+    }
+
+    /* DORA Tiles */
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .tiles > * {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border-warm);
+      border-radius: 20px;
+      padding: 1.35rem;
+      box-shadow: 0 10px 24px var(--color-shadow);
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+
+    .tiles > *:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px var(--color-shadow-strong);
+    }
+
+    .section-head {
+      margin-bottom: 1.15rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      font-weight: 700;
+    }
+
+    /* Deployments Table Card */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border-warm);
+      border-radius: 20px;
+      box-shadow: 0 10px 24px var(--color-shadow);
+      margin-bottom: 2rem;
+    }
+
+    .table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .table-wrap th {
+      padding: 0.95rem 1.15rem;
+      background-color: var(--color-bg-pine-soft);
+      color: var(--color-pine-deep);
+      font-family: var(--font-display);
+      font-weight: 600;
+      border-bottom: 1px solid var(--color-pine-border);
+      white-space: nowrap;
+    }
+
+    .table-wrap td {
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px dashed var(--color-border-warm);
+      color: var(--color-text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .table-wrap tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table-wrap tbody tr:hover {
+      background-color: var(--color-surface-tint);
+    }
+
+    /* Calculation Details Card */
+    .defs {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border-warm);
+      border-radius: 20px;
+      padding: 1.15rem 1.4rem;
+      box-shadow: 0 8px 20px var(--color-shadow);
+    }
+
+    .defs summary {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--color-red-primary);
+      cursor: pointer;
+    }
+
+    .defs ul {
+      margin: 0.9rem 0 0;
+      padding-left: 1.25rem;
+      color: var(--color-text-muted);
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .defs code {
+      background-color: var(--color-gold-soft);
+      color: var(--color-gold-deep);
+      padding: 0.1rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.88em;
+    }
+
+    /* Footer */
+    .foot {
+      position: relative;
+      z-index: 1;
+      padding: 1.85rem 1.5rem;
+      background-color: var(--color-bg-pine-soft);
+      border-top: 1px solid var(--color-pine-border);
+    }
+
+    .foot-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .foot p {
+      margin: 0;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
+    .version-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background-color: var(--color-gold-soft);
+      border: 1px solid var(--color-gold-accent);
+      color: var(--color-gold-deep);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snow-canvas { display: none; }
+      .steam-curl { animation: none; }
+      #refresh, .back, .tiles > * { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Lightweight falling snow (non-blocking, respects prefers-reduced-motion) -->
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft background decorations (purely visual) -->
+  <div class="decor" aria-hidden="true">
+    <span class="sprinkle s1"></span>
+    <span class="sprinkle s2"></span>
+    <span class="sprinkle s3"></span>
+    <span class="sprinkle s4"></span>
+    <span class="flake f1">✻</span>
+    <span class="flake f2">✻</span>
+    <span class="flake f3">✻</span>
+  </div>
+
+  <!-- ==================== STICKY TOPBAR ==================== -->
+  <div class="topbar-wrap">
+    <nav class="topbar" aria-label="Site">
+      <a class="brand" href="/" aria-label="Ikigai Café home">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M7 14C7 13.45 7.45 13 8 13H21C21.55 13 22 13.45 22 14V18.5C22 22.64 18.64 26 14.5 26C10.36 26 7 22.64 7 18.5V14Z" fill="#FBF2D6" stroke="#A62C38" stroke-width="2"/>
+          <path d="M22 15H24C25.66 15 27 16.34 27 18C27 19.66 25.66 21 24 21H21.7" stroke="#A62C38" stroke-width="2" stroke-linecap="round"/>
+          <path d="M11.5 9.5C11.5 8 13 7.5 12.5 5.5M16.5 9.5C16.5 8 18 7.5 17.5 5.5" stroke="#245943" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="14.5" cy="19" r="2.2" fill="#245943"/>
+        </svg>
+        <span>Ikigai</span>
+      </a>
+      <a class="back" href="/">← Back to the café</a>
+    </nav>
+  </div>
+
+  <!-- ==================== HEADER / HERO ==================== -->
+  <header class="top">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="kicker">Behind the counter</p>
+        <h1>How we ship <span class="h1-emoji" aria-hidden="true">☕</span></h1>
+        <p class="tagline">ikigai — a little reason to measure ✨</p>
+        <p class="lede">
+          The four DORA metrics for our little website, brewed live from our GitHub history.
+          Every release goes through a preview environment, automated smoke tests and a
+          teammate's approval before it reaches production.
+        </p>
+
+        <ol class="journey" aria-label="How a change reaches production">
+          <li><span aria-hidden="true">🌿</span> Preview</li>
+          <li><span aria-hidden="true">🧪</span> Smoke tests</li>
+          <li><span aria-hidden="true">💌</span> Approval</li>
+          <li><span aria-hidden="true">🎄</span> Production</li>
+        </ol>
+      </div>
+
+      <!-- Matching Holiday Edition inline SVG centerpiece -->
+      <div class="hero-visual-card" aria-hidden="true">
+        <svg viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="160" cy="132" r="108" fill="#FFFDF8"/>
+          <circle cx="160" cy="132" r="96" fill="#FBF2D6" fill-opacity="0.6"/>
+
+          <!-- Tiny Christmas tree -->
+          <g transform="translate(46 116)">
+            <rect x="18" y="64" width="9" height="12" rx="2" fill="#8C5A3C"/>
+            <path d="M22.5 6L41 34H4L22.5 6Z" fill="#245943"/>
+            <path d="M22.5 21L44 50H1L22.5 21Z" fill="#2E6F54"/>
+            <path d="M22.5 36L47 66H-2L22.5 36Z" fill="#245943"/>
+            <path d="M22.5 1L24.5 5.2L29 5.8L25.6 9L26.5 13.4L22.5 11.1L18.5 13.4L19.4 9L16 5.8L20.5 5.2L22.5 1Z" fill="#D4A441"/>
+            <circle cx="17" cy="41" r="2.6" fill="#A62C38"/>
+            <circle cx="29" cy="52" r="2.6" fill="#D4A441"/>
+          </g>
+
+          <!-- Rising steam curls -->
+          <path class="steam-curl steam-1" d="M148 84C143 72 155 65 150 53" stroke="#A62C38" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+          <path class="steam-curl steam-2" d="M180 78C175 65 187 57 182 44" stroke="#D4A441" stroke-opacity="0.75" stroke-width="3" stroke-linecap="round"/>
+          <path class="steam-curl steam-3" d="M210 86C205 74 217 67 212 55" stroke="#245943" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- Saucer & mug -->
+          <ellipse cx="180" cy="204" rx="80" ry="16" fill="#FFFDF8" stroke="#E5D5B8" stroke-width="2.5"/>
+          <ellipse cx="180" cy="202" rx="54" ry="9" fill="#F6E5C6"/>
+          <path d="M230 128H244C256 128 266 138 266 150C266 162 256 172 244 172H226" stroke="#A62C38" stroke-width="9" stroke-linecap="round"/>
+          <path d="M230 128H244C256 128 266 138 266 150C266 162 256 172 244 172H226" stroke="#FFFDF8" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M120 116C120 112.7 122.7 110 126 110H234C237.3 110 240 112.7 240 116V148C240 181.1 213.1 208 180 208C146.9 208 120 181.1 120 148V116Z" fill="#FFFDF8" stroke="#E5D5B8" stroke-width="2.5"/>
+          <ellipse cx="180" cy="112" rx="59" ry="12" fill="#FAE8EA" stroke="#E5D5B8" stroke-width="2"/>
+          <ellipse cx="180" cy="112" rx="48" ry="8" fill="#A62C38" fill-opacity="0.85"/>
+          <path d="M180 106V118M173 112H187M175.5 107.5L184.5 116.5M184.5 107.5L175.5 116.5" stroke="#FFFDF8" stroke-width="1.8" stroke-linecap="round"/>
+
+          <!-- Cute mug face -->
+          <circle cx="158" cy="155" r="3.5" fill="#A62C38" opacity="0.8"/>
+          <circle cx="202" cy="155" r="3.5" fill="#A62C38" opacity="0.8"/>
+          <path d="M172 160C175 164 185 164 188 160" stroke="#A62C38" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== METRICS ==================== -->
+  <main>
+    <div class="toolbar">
+      <span id="updated" aria-live="polite"></span>
+      <button id="refresh" type="button">Refresh</button>
+    </div>
+
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <div id="content" hidden>
+      <section id="tiles" class="tiles" aria-label="DORA metrics"></section>
+
+      <div class="section-head">
+        <p class="kicker">Fresh out of the oven</p>
+        <h2>Production deployments</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Finished</th><th>Commit</th><th>Change</th><th>Lead time</th><th>Outcome</th></tr>
+          </thead>
+          <tbody id="deploy-rows"></tbody>
+        </table>
+      </div>
+
+      <details class="defs">
+        <summary>🍪 How these numbers are calculated</summary>
+        <ul>
+          <li><strong>Deployment:</strong> a completed run of the Azure Static Web Apps workflow triggered by a push to <code>main</code>.</li>
+          <li><strong>Lead time:</strong> time from the first commit of a change to its production deploy finishing (median).</li>
+          <li><strong>Failed change:</strong> a production deploy whose workflow failed, or whose pull request was later undone by a "Revert" pull request.</li>
+          <li><strong>Time to restore:</strong> time from the failed deploy to the deploy that fixed it (median).</li>
+          <li>Small sample: a student project has only a handful of deploys, so treat these as instrumentation, not benchmarks. Times include nights and weekends.</li>
+        </ul>
+      </details>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <p>© 2026 Ikigai Café · baked fresh from our GitHub history</p>
+      <span class="version-badge">v2.0 – Holiday Edition</span>
+    </div>
+  </footer>
+
+  <!-- Gentle snowfall matching the main café page -->
+  <script>
+    (() => {
+      const canvas = document.getElementById("snow-canvas");
+      const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (!canvas || !canvas.getContext || motionQuery.matches) return;
+
+      const ctx = canvas.getContext("2d");
+      let rafId = null;
+      let flakes = [];
+
+      const seedFlakes = () => {
+        const count = Math.min(42, Math.max(20, Math.floor(window.innerWidth / 34)));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 1.5 + Math.random() * 2.4,
+          vy: 0.4 + Math.random() * 0.7,
+          vx: (Math.random() - 0.5) * 0.4,
+          a: 0.35 + Math.random() * 0.45,
+        }));
+      };
+
+      const resize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        seedFlakes();
+      };
+
+      const draw = () => {
+        if (motionQuery.matches || document.hidden) {
+          rafId = null;
+          return;
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.y * 0.015) * 0.18;
+          if (f.y > canvas.height + f.r) { f.y = -f.r; f.x = Math.random() * canvas.width; }
+          if (f.x > canvas.width + f.r) f.x = -f.r;
+          if (f.x < -f.r) f.x = canvas.width + f.r;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 250, 240, ${f.a})`;
+          ctx.fill();
+        }
+        rafId = window.requestAnimationFrame(draw);
+      };
+
+      resize();
+      rafId = window.requestAnimationFrame(draw);
+      window.addEventListener("resize", resize);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && !motionQuery.matches && rafId === null) {
+          rafId = window.requestAnimationFrame(draw);
+        }
+      });
+    })();
+  </script>
+  <script src="/metrics/dora.js"></script>
+</body>
+</html>

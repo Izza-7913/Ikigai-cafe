@@ -1,14 +1,47 @@
 /* ==========================================================================
-   Ikigai Café — Vanilla JavaScript
-   1. Mobile navigation toggle
-   2. Smooth scrolling for anchor links
-   3. Active nav link highlight while scrolling
-   4. Gentle fade-in animation for menu cards (IntersectionObserver)
-   5. Contact form handling (no reload, friendly confirmation message)
+   Ikigai Café — Holiday Edition Vanilla JavaScript
+   1. Dismissible holiday announcement bar
+   2. Mobile navigation toggle
+   3. Smooth scrolling for anchor links
+   4. Active nav link highlight while scrolling
+   5. Gentle fade-in animation for menu cards (IntersectionObserver)
+   6. Contact form handling (no reload, friendly holiday message)
+   7. Lightweight falling-snow canvas (respects prefers-reduced-motion)
+   8. Promo feature flag: show the MERRYIKIGAI discount only when it's switched on
    ========================================================================== */
 
+/* ==================== 8. PROMO FEATURE FLAG ==================== */
+// Asks /api/flags (Azure Function → Azure App Configuration) whether the
+// MERRYIKIGAI discount is live. Anything other than a clear "true" keeps it hidden.
+const applyPromoFlag = async () => {
+  const root = document.documentElement;
+  let promoOn = false;
+  try {
+    const res = await fetch("/api/flags", { cache: "no-store" });
+    if (res.ok) {
+      const flags = await res.json();
+      promoOn = flags.merryIkigaiPromo === true;
+    }
+  } catch (err) {
+    // Network or API problem: stay on the safe default (promo hidden).
+  }
+  root.dataset.promo = promoOn ? "on" : "off";
+  root.dataset.promoChecked = "true"; // lets automated tests know the flag has been applied
+};
+applyPromoFlag();
+
 document.addEventListener("DOMContentLoaded", () => {
-  /* ==================== 1. MOBILE NAV TOGGLE ==================== */
+  /* ==================== 1. DISMISSIBLE ANNOUNCEMENT BAR ==================== */
+  const announcementBar = document.getElementById("holiday-announcement");
+  const dismissBtn = document.getElementById("dismiss-announcement");
+
+  if (announcementBar && dismissBtn) {
+    dismissBtn.addEventListener("click", () => {
+      announcementBar.classList.add("is-dismissed");
+    });
+  }
+
+  /* ==================== 2. MOBILE NAV TOGGLE ==================== */
   const navToggle = document.querySelector(".nav-toggle");
   const siteNav = document.querySelector(".site-nav");
   const navLinks = Array.from(document.querySelectorAll(".nav-link"));
@@ -26,8 +59,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ==================== 2. SMOOTH SCROLLING ==================== */
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* ==================== 3. SMOOTH SCROLLING ==================== */
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const prefersReducedMotion = () => motionQuery.matches;
   const anchorLinks = document.querySelectorAll('a[href^="#"]');
 
   anchorLinks.forEach((link) => {
@@ -42,13 +76,13 @@ document.addEventListener("DOMContentLoaded", () => {
       closeMobileMenu();
 
       targetEl.scrollIntoView({
-        behavior: prefersReducedMotion ? "auto" : "smooth",
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
         block: "start",
       });
     });
   });
 
-  /* ==================== 3. ACTIVE NAV LINK ON SCROLL ==================== */
+  /* ==================== 4. ACTIVE NAV LINK ON SCROLL ==================== */
   const sections = navLinks
     .map((link) => {
       const id = link.getAttribute("href");
@@ -75,7 +109,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const headerOffset = (header ? header.offsetHeight : 70) + 32;
     const scrollPos = window.scrollY + headerOffset;
 
-    // If scrolled to the very bottom, highlight the last section (Visit Us)
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
       setActiveNav(sections[sections.length - 1].id);
       return;
@@ -108,11 +141,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateActiveSection();
 
-  /* ==================== 4. MENU CARD FADE-IN ==================== */
+  /* ==================== 5. MENU CARD FADE-IN ==================== */
   const menuCards = Array.from(document.querySelectorAll(".reveal-card"));
 
   if (menuCards.length > 0) {
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
       menuCards.forEach((card) => card.classList.add("is-visible"));
     } else {
       menuCards.forEach((card) => card.classList.add("is-hidden"));
@@ -134,13 +167,13 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
       menuCards.forEach((card, index) => {
-        card.style.transitionDelay = `${(index % 3) * 70}ms`;
+        card.style.transitionDelay = `${(index % 4) * 65}ms`;
         cardObserver.observe(card);
       });
     }
   }
 
-  /* ==================== 5. CONTACT FORM HANDLING ==================== */
+  /* ==================== 6. CONTACT FORM HANDLING ==================== */
   const contactForm = document.getElementById("contact-form");
   const formStatus = document.getElementById("form-status");
 
@@ -165,9 +198,117 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      formStatus.textContent = "Thanks! We'll get back to you 💕";
+      formStatus.textContent = "Thanks! Happy holidays from all of us 🎅";
       formStatus.classList.add("is-success");
       contactForm.reset();
+    });
+  }
+
+  /* ==================== 7. GENTLE FALLING SNOW CANVAS ==================== */
+  const snowCanvas = document.getElementById("snow-canvas");
+  if (snowCanvas && snowCanvas.getContext) {
+    const ctx = snowCanvas.getContext("2d");
+    let snowAnimationId = null;
+    let flakes = [];
+
+    const createFlakes = (width, height) => {
+      const count = Math.min(48, Math.max(22, Math.floor(width / 32)));
+      return Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: 1.6 + Math.random() * 2.6,
+        speedY: 0.45 + Math.random() * 0.75,
+        speedX: (Math.random() - 0.5) * 0.45,
+        opacity: 0.35 + Math.random() * 0.45,
+      }));
+    };
+
+    const resizeCanvas = () => {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      flakes = createFlakes(snowCanvas.width, snowCanvas.height);
+    };
+
+    const stopSnow = () => {
+      if (snowAnimationId !== null) {
+        window.cancelAnimationFrame(snowAnimationId);
+        snowAnimationId = null;
+      }
+      if (ctx) {
+        ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      }
+    };
+
+    const renderSnow = () => {
+      if (prefersReducedMotion() || document.hidden) {
+        snowAnimationId = null;
+        return;
+      }
+
+      const { width, height } = snowCanvas;
+      ctx.clearRect(0, 0, width, height);
+
+      for (const flake of flakes) {
+        flake.y += flake.speedY;
+        flake.x += flake.speedX + Math.sin(flake.y * 0.015) * 0.2;
+
+        if (flake.y > height + flake.radius) {
+          flake.y = -flake.radius;
+          flake.x = Math.random() * width;
+        }
+        if (flake.x > width + flake.radius) {
+          flake.x = -flake.radius;
+        } else if (flake.x < -flake.radius) {
+          flake.x = width + flake.radius;
+        }
+
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 250, 240, ${flake.opacity})`;
+        ctx.fill();
+        ctx.strokeStyle = `rgba(212, 164, 65, ${flake.opacity * 0.35})`;
+        ctx.lineWidth = 0.6;
+        ctx.stroke();
+      }
+
+      snowAnimationId = window.requestAnimationFrame(renderSnow);
+    };
+
+    const startSnow = () => {
+      if (prefersReducedMotion() || document.hidden || snowAnimationId !== null) return;
+      if (flakes.length === 0) resizeCanvas();
+      snowAnimationId = window.requestAnimationFrame(renderSnow);
+    };
+
+    resizeCanvas();
+    if (!prefersReducedMotion()) {
+      startSnow();
+    }
+
+    window.addEventListener("resize", () => {
+      if (!prefersReducedMotion()) {
+        resizeCanvas();
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (snowAnimationId !== null) {
+          window.cancelAnimationFrame(snowAnimationId);
+          snowAnimationId = null;
+        }
+      } else {
+        startSnow();
+      }
+    });
+
+    motionQuery.addEventListener("change", (event) => {
+      if (event.matches) {
+        stopSnow();
+      } else {
+        resizeCanvas();
+        startSnow();
+      }
     });
   }
 });

@@ -977,6 +977,34 @@ ul {
   font-weight: 600;
 }
 
+/* ==================== PROMO FEATURE FLAG (merry-ikigai-promo) ==================== */
+/* Default is OFF (set on <html data-promo="off">). The discount only appears once
+   /api/flags confirms the flag is ON, so if the flag service is unreachable the
+   site safely shows the Christmas page with normal prices. */
+[data-promo="off"] .announcement-bar,
+[data-promo="off"] .deal-ribbon,
+[data-promo="off"] .promo-only,
+[data-promo="off"] .price-group .price {
+  display: none;
+}
+
+/* With the promo off, the original price becomes the real price: no strike-through */
+[data-promo="off"] .price-original {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-red-primary);
+  background-color: var(--color-red-pale);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+}
+
+/* Without the deal ribbon, move the "New!" badge up into its place */
+[data-promo="off"] .new-badge {
+  top: 1.15rem;
+}
+
 /* ==================== RESPONSIVE BREAKPOINTS ==================== */
 /* Tablet (>= 640px) */
 @media (min-width: 640px) {

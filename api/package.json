@@ -1,0 +1,11 @@
+{
+  "name": "ikigai-cafe-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Feature flag API for Ikigai Café (Azure Static Web Apps managed function)",
+  "main": "src/functions/*.js",
+  "dependencies": {
+    "@azure/app-configuration": "^1.8.0",
+    "@azure/functions": "^4.6.0"
+  }
+}

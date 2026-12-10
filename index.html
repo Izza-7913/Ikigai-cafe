@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-promo="off">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -35,6 +35,7 @@
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- ==================== HOLIDAY ANNOUNCEMENT BAR ==================== -->
+    <!-- Promo elements are hidden unless the "merry-ikigai-promo" feature flag is ON (see script.js) -->
     <div class="announcement-bar" id="holiday-announcement" role="region" aria-label="Holiday special announcement">
       <div class="container announcement-inner">
         <p class="announcement-text">
@@ -269,7 +270,7 @@
       <section id="menu" class="menu-section" aria-labelledby="menu-heading">
         <div class="container">
           <div class="section-header">
-            <p class="section-kicker">Holiday Menu &amp; 20% Off All Drinks</p>
+            <p class="section-kicker">Holiday Menu<span class="promo-only"> &amp; 20% Off All Drinks</span></p>
             <h2 id="menu-heading" class="section-title">The Ikigai Menu</h2>
             <p class="section-subtitle">
               House favorites and limited-edition winter sips crafted with ceremonial matcha, crushed peppermint, and warm spices.
@@ -668,7 +669,7 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <p class="footer-copy">© 2026 Ikigai Café</p>
-        <span class="version-badge" aria-label="Site version 2.0 Holiday Edition">v2.0 – Holiday Edition</span>
+        <span class="version-badge" aria-label="Site version 2.1 Holiday Edition">v2.1 – Holiday Edition</span>
       </div>
     </footer>
   </body>

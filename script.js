@@ -7,7 +7,28 @@
    5. Gentle fade-in animation for menu cards (IntersectionObserver)
    6. Contact form handling (no reload, friendly holiday message)
    7. Lightweight falling-snow canvas (respects prefers-reduced-motion)
+   8. Promo feature flag: show the MERRYIKIGAI discount only when it's switched on
    ========================================================================== */
+
+/* ==================== 8. PROMO FEATURE FLAG ==================== */
+// Asks /api/flags (Azure Function → Azure App Configuration) whether the
+// MERRYIKIGAI discount is live. Anything other than a clear "true" keeps it hidden.
+const applyPromoFlag = async () => {
+  const root = document.documentElement;
+  let promoOn = false;
+  try {
+    const res = await fetch("/api/flags", { cache: "no-store" });
+    if (res.ok) {
+      const flags = await res.json();
+      promoOn = flags.merryIkigaiPromo === true;
+    }
+  } catch (err) {
+    // Network or API problem: stay on the safe default (promo hidden).
+  }
+  root.dataset.promo = promoOn ? "on" : "off";
+  root.dataset.promoChecked = "true"; // lets automated tests know the flag has been applied
+};
+applyPromoFlag();
 
 document.addEventListener("DOMContentLoaded", () => {
   /* ==================== 1. DISMISSIBLE ANNOUNCEMENT BAR ==================== */

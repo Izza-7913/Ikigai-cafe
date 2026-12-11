@@ -11,6 +11,13 @@ const CACHE_MS = 15_000; // re-read the flag at most every 15s (keeps us far bel
 
 let cache = { value: null, source: null, readAt: 0 };
 let client = null;
+let lastKnown = null; // last value read from App Configuration, to spot a flip
+
+const onOff = (v) => (v ? "ON" : "OFF");
+function info(log, msg) {
+  if (log && typeof log.log === "function") log.log(msg);
+  else console.log(msg);
+}
 
 function getClient() {
   const conn = process.env.APP_CONFIG_CONNECTION_STRING;
@@ -27,6 +34,13 @@ async function readPromoFlag(log = console) {
   try {
     const setting = await getClient().getConfigurationSetting({ key: featureFlagPrefix + FLAG_NAME });
     const enabled = parseFeatureFlag(setting).value.enabled === true;
+    // Telemetry for the kill switch: every fresh read is logged (shows up in
+    // Application Insights → Logs as a trace), and a flip gets its own line.
+    if (lastKnown !== null && lastKnown !== enabled) {
+      info(log, `${FLAG_NAME} CHANGED: ${onOff(lastKnown)} → ${onOff(enabled)}`);
+    }
+    info(log, `${FLAG_NAME} = ${onOff(enabled)} (source: app-configuration)`);
+    lastKnown = enabled;
     cache = { value: enabled, source: "app-configuration", readAt: now };
     return { enabled, source: "app-configuration" };
   } catch (err) {
@@ -48,4 +62,4 @@ async function handler(request, context) {
 
 app.http("flags", { methods: ["GET"], authLevel: "anonymous", route: "flags", handler });
 
-module.exports = { handler, readPromoFlag, _resetForTests: () => { cache = { value: null, source: null, readAt: 0 }; client = null; } };
+module.exports = { handler, readPromoFlag, _resetForTests: () => { cache = { value: null, source: null, readAt: 0 }; client = null; lastKnown = null; } };

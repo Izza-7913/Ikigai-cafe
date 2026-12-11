@@ -1,40 +1,46 @@
 /* ==========================================================================
-   Ikigai Café — Holiday Edition Stylesheet
+   Ikigai Café — Design B: Midnight Gold Stylesheet
    All colors are defined as CSS custom properties in :root for easy theming.
    ========================================================================== */
 
 :root {
-  /* Color Palette — Soft Festive Christmas: Deep Red, Pine Green, Cream & Gold */
-  --color-bg-cream: #fffdf8;
-  --color-bg-pine-soft: #eef5f0;
-  --color-bg-gold-soft: #fbf2d6;
-  --color-surface: #ffffff;
-  --color-surface-tint: #faf6ee;
+  /* Color Palette — Dark Cozy Evening: Midnight Navy, Deep Plum, Muted Burgundy, Warm Gold & Soft Cream */
+  --color-bg-midnight: #0c1124;
+  --color-bg-indigo: #151731;
+  --color-bg-plum: #23142c;
+  --color-bg-plum-deep: #1a1024;
 
-  --color-red-primary: #a62c38;
-  --color-red-primary-hover: #89212c;
-  --color-red-soft: #e3979e;
-  --color-red-pale: #fae8ea;
-  --color-border-warm: #e5d5b8;
+  --color-surface-dark: rgba(20, 21, 41, 0.8);
+  --color-surface-solid: #161830;
+  --color-input-bg: #111326;
+  --color-input-focus: #181b36;
+  --color-cream-card: #fdf6e7;
 
-  --color-pine-deep: #245943;
-  --color-pine-mid: #2e6f54;
-  --color-pine-soft: #d9ede2;
-  --color-pine-border: #b8dac6;
+  --color-gold-warm: #efc469;
+  --color-gold-bright: #f5d88e;
+  --color-gold-champagne: #f7e2ab;
+  --color-gold-border: rgba(239, 196, 105, 0.42);
+  --color-gold-glow: rgba(245, 216, 142, 0.46);
+  --color-gold-gradient: linear-gradient(135deg, #e0af4c 0%, #f7dfa0 50%, #e4b756 100%);
+  --color-gold-gradient-hover: linear-gradient(135deg, #ecc062 0%, #faebc0 50%, #f0c76c 100%);
 
-  --color-gold-accent: #d4a441;
-  --color-gold-deep: #7a540b;
-  --color-gold-soft: #fbf2d6;
+  --color-burgundy: #5e2234;
+  --color-burgundy-soft: rgba(94, 34, 52, 0.58);
+  --color-burgundy-deep: #301325;
 
-  --color-text-main: #352324;
-  --color-text-muted: #664c4e;
-  --color-text-light: #ffffff;
+  --color-text-cream: #f7efe2;
+  --color-text-muted: #d6c8b6;
+  --color-text-dark: #171124;
+  --color-placeholder: #b2a392;
 
-  --color-snow-flake: rgba(255, 253, 248, 0.85);
-  --color-shadow: rgba(53, 35, 36, 0.08);
-  --color-shadow-strong: rgba(166, 44, 56, 0.14);
-  --color-header-bg: rgba(255, 253, 248, 0.92);
-  --color-focus-ring: rgba(166, 44, 56, 0.35);
+  --color-fairy-a: rgba(247, 226, 171, 0.85);
+  --color-fairy-b: rgba(239, 196, 105, 0.65);
+  --color-fairy-halo: rgba(239, 196, 105, 0.14);
+
+  --color-shadow: rgba(5, 4, 14, 0.45);
+  --color-shadow-strong: rgba(5, 4, 14, 0.65);
+  --color-header-bg: rgba(13, 16, 35, 0.88);
+  --color-focus-ring: rgba(239, 196, 105, 0.45);
 
   /* Typography */
   --font-display: "Fredoka", "Quicksand", sans-serif;
@@ -67,8 +73,13 @@ body {
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.65;
-  color: var(--color-text-main);
-  background-color: var(--color-bg-cream);
+  color: var(--color-text-cream);
+  background: linear-gradient(
+    180deg,
+    var(--color-bg-midnight) 0%,
+    var(--color-bg-indigo) 45%,
+    var(--color-bg-plum) 100%
+  );
   -webkit-font-smoothing: antialiased;
 }
 
@@ -78,7 +89,7 @@ h3 {
   font-family: var(--font-display);
   margin: 0;
   line-height: 1.2;
-  color: var(--color-text-main);
+  color: var(--color-gold-warm);
 }
 
 p {
@@ -113,8 +124,8 @@ ul {
   left: -9999px;
   top: 0;
   padding: 0.75rem 1.25rem;
-  background-color: var(--color-red-primary);
-  color: var(--color-text-light);
+  background-color: var(--color-gold-warm);
+  color: var(--color-text-dark);
   border-radius: var(--radius-sm);
   font-weight: 700;
   z-index: 200;
@@ -137,9 +148,9 @@ ul {
 
 /* ==================== HOLIDAY ANNOUNCEMENT BAR ==================== */
 .announcement-bar {
-  background-color: var(--color-pine-deep);
-  color: var(--color-text-light);
-  border-bottom: 2px solid var(--color-gold-accent);
+  background-color: var(--color-burgundy-deep);
+  color: var(--color-text-cream);
+  border-bottom: 1px solid var(--color-gold-border);
   position: relative;
   z-index: 105;
 }
@@ -170,8 +181,8 @@ ul {
   margin-left: 0.25rem;
   padding: 0.1rem 0.5rem;
   border-radius: var(--radius-pill);
-  background-color: var(--color-gold-soft);
-  color: var(--color-gold-deep);
+  background-color: var(--color-gold-champagne);
+  color: var(--color-text-dark);
   font-family: var(--font-display);
   letter-spacing: 0.03em;
 }
@@ -186,18 +197,19 @@ ul {
   justify-content: center;
   width: 32px;
   height: 32px;
-  border: 1px solid var(--color-pine-border);
+  border: 1px solid var(--color-gold-border);
   border-radius: var(--radius-pill);
-  background-color: var(--color-pine-mid);
-  color: var(--color-text-light);
+  background-color: var(--color-burgundy);
+  color: var(--color-text-cream);
   font-size: 1.15rem;
   line-height: 1;
   cursor: pointer;
-  transition: background-color 180ms ease;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 .announcement-close:hover {
-  background-color: var(--color-red-primary);
+  background-color: var(--color-gold-warm);
+  color: var(--color-text-dark);
 }
 
 /* ==================== 1. STICKY NAVBAR ==================== */
@@ -207,9 +219,9 @@ ul {
   z-index: 100;
   min-height: var(--header-height);
   background-color: var(--color-header-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--color-border-warm);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-gold-border);
 }
 
 .header-inner {
@@ -223,18 +235,25 @@ ul {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   font-family: var(--font-display);
   font-size: 1.45rem;
   font-weight: 700;
-  color: var(--color-red-primary);
+  color: var(--color-gold-warm);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
+/* Keep brand SVG mark on a light cream circle for readability on dark header */
 .brand-mark {
   display: block;
   flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 3px;
+  border-radius: 50%;
+  background-color: var(--color-cream-card);
+  border: 1px solid var(--color-gold-border);
 }
 
 .nav-toggle {
@@ -246,23 +265,46 @@ ul {
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--color-border-warm);
+  border: 1px solid var(--color-gold-border);
   border-radius: var(--radius-sm);
-  background-color: var(--color-surface);
+  background-color: var(--color-surface-dark);
   cursor: pointer;
-  transition: background-color 180ms ease;
+  transition: background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .nav-toggle:hover {
-  background-color: var(--color-bg-pine-soft);
+  background-color: var(--color-burgundy-soft);
+  box-shadow: 0 0 12px var(--color-gold-glow);
 }
 
 .nav-toggle-bar {
   width: 20px;
   height: 2.5px;
   border-radius: var(--radius-pill);
-  background-color: var(--color-red-primary);
+  background-color: var(--color-gold-warm);
   transition: transform 200ms ease, opacity 200ms ease;
+}
+
+/* ==================== SEASONAL EVENING BANNER ==================== */
+.season-banner {
+  background: var(--color-gold-gradient);
+  color: var(--color-text-dark);
+  border-bottom: 1px solid var(--color-gold-border);
+  position: relative;
+  z-index: 98;
+}
+
+.season-banner-inner {
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+  text-align: center;
+}
+
+.season-banner-text {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .site-nav {
@@ -271,9 +313,9 @@ ul {
   top: 100%;
   left: 0;
   right: 0;
-  background-color: var(--color-surface);
-  border-bottom: 1px solid var(--color-border-warm);
-  box-shadow: 0 12px 24px var(--color-shadow);
+  background-color: var(--color-surface-solid);
+  border-bottom: 1px solid var(--color-gold-border);
+  box-shadow: 0 14px 28px var(--color-shadow-strong);
   padding: 0.75rem 1.25rem 1rem;
 }
 
@@ -299,17 +341,17 @@ ul {
 }
 
 .nav-link:hover {
-  color: var(--color-red-primary);
-  background-color: var(--color-red-pale);
+  color: var(--color-gold-champagne);
+  background-color: var(--color-burgundy-soft);
 }
 
 .nav-link.is-active {
-  color: var(--color-pine-deep);
-  background-color: var(--color-pine-soft);
+  color: var(--color-gold-warm);
+  background-color: var(--color-burgundy-soft);
   font-weight: 700;
 }
 
-/* ==================== BUTTONS (WITH CANDY-CANE STRIPES) ==================== */
+/* ==================== BUTTONS (GOLD WITH SOFT GOLDEN GLOW) ==================== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -317,7 +359,7 @@ ul {
   gap: 0.55rem;
   padding: 0.85rem 1.7rem;
   min-height: 46px;
-  border: none;
+  border: 1.5px solid var(--color-gold-champagne);
   border-radius: var(--radius-pill);
   font-family: var(--font-display);
   font-size: 1.05rem;
@@ -326,35 +368,22 @@ ul {
   white-space: nowrap;
   transition:
     transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 180ms ease,
-    box-shadow 180ms ease;
+    box-shadow 200ms ease,
+    filter 180ms ease;
 }
 
 .btn-primary {
-  border: 3px solid transparent;
-  background:
-    linear-gradient(var(--color-red-primary), var(--color-red-primary)) padding-box,
-    repeating-linear-gradient(
-        135deg,
-        var(--color-red-primary) 0 7px,
-        var(--color-surface) 7px 14px
-      )
-      border-box;
-  color: var(--color-text-light);
-  box-shadow: 0 8px 20px var(--color-shadow);
+  background: var(--color-gold-gradient);
+  color: var(--color-text-dark);
+  box-shadow: 0 8px 22px var(--color-shadow);
 }
 
 .btn-primary:hover {
-  background:
-    linear-gradient(var(--color-red-primary-hover), var(--color-red-primary-hover)) padding-box,
-    repeating-linear-gradient(
-        135deg,
-        var(--color-red-primary-hover) 0 7px,
-        var(--color-gold-soft) 7px 14px
-      )
-      border-box;
+  background: var(--color-gold-gradient-hover);
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px var(--color-shadow-strong);
+  box-shadow:
+    0 0 24px var(--color-gold-glow),
+    0 12px 26px var(--color-shadow-strong);
 }
 
 .btn-primary:active {
@@ -371,13 +400,14 @@ ul {
 .section-kicker {
   font-size: 0.92rem;
   font-weight: 700;
-  color: var(--color-pine-deep);
+  color: var(--color-gold-champagne);
   margin-bottom: 0.45rem;
 }
 
 .section-title {
   font-size: clamp(1.85rem, 3.2vw, 2.55rem);
   font-weight: 700;
+  color: var(--color-gold-warm);
   margin-bottom: 0.75rem;
   text-wrap: balance;
 }
@@ -387,18 +417,55 @@ ul {
   font-size: 1.05rem;
 }
 
-/* ==================== 2. HERO SECTION ==================== */
+/* ==================== 2. HERO SECTION (MIDNIGHT-TO-PLUM + FAIRY LIGHTS) ==================== */
 .hero-section {
   position: relative;
   overflow: hidden;
   padding: 4rem 0 4.5rem;
-  background: linear-gradient(
-    165deg,
-    var(--color-red-pale) 0%,
-    var(--color-bg-cream) 55%,
-    var(--color-bg-pine-soft) 100%
-  );
-  border-bottom: 1px solid var(--color-border-warm);
+  background:
+    radial-gradient(circle at 22% 24%, var(--color-fairy-halo) 0%, transparent 45%),
+    radial-gradient(circle at 78% 68%, var(--color-burgundy-soft) 0%, transparent 48%),
+    linear-gradient(155deg, var(--color-bg-midnight) 0%, var(--color-bg-indigo) 50%, var(--color-bg-plum) 100%);
+  border-bottom: 1px solid var(--color-gold-border);
+}
+
+/* CSS-only twinkling gold fairy light dots */
+.hero-section::before,
+.hero-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-section::before {
+  background-image:
+    radial-gradient(circle, var(--color-fairy-a) 1.5px, transparent 3px),
+    radial-gradient(circle, var(--color-fairy-b) 1.2px, transparent 2.8px),
+    radial-gradient(circle, var(--color-fairy-a) 1.8px, transparent 3.4px);
+  background-size: 190px 170px, 240px 210px, 310px 260px;
+  background-position: 18px 24px, 95px 80px, 42px 135px;
+  animation: fairy-twinkle 4.2s ease-in-out infinite;
+}
+
+.hero-section::after {
+  background-image:
+    radial-gradient(circle, var(--color-fairy-b) 1.6px, transparent 3.2px),
+    radial-gradient(circle, var(--color-fairy-a) 1.3px, transparent 2.6px);
+  background-size: 220px 190px, 280px 230px;
+  background-position: 70px 44px, 145px 120px;
+  animation: fairy-twinkle 5.4s ease-in-out infinite reverse;
+}
+
+@keyframes fairy-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
 }
 
 .hero-decor {
@@ -406,6 +473,7 @@ ul {
   inset: 0;
   pointer-events: none;
   overflow: hidden;
+  z-index: 0;
 }
 
 .sprinkle {
@@ -413,34 +481,34 @@ ul {
   width: 18px;
   height: 7px;
   border-radius: var(--radius-pill);
-  opacity: 0.65;
+  opacity: 0.55;
 }
 
 .sprinkle-1 {
   top: 16%;
   left: 7%;
-  background-color: var(--color-pine-deep);
+  background-color: var(--color-gold-warm);
   transform: rotate(-22deg);
 }
 
 .sprinkle-2 {
   top: 24%;
   right: 10%;
-  background-color: var(--color-red-soft);
+  background-color: var(--color-gold-champagne);
   transform: rotate(28deg);
 }
 
 .sprinkle-3 {
   bottom: 18%;
   left: 14%;
-  background-color: var(--color-gold-accent);
+  background-color: var(--color-burgundy);
   transform: rotate(15deg);
 }
 
 .sprinkle-4 {
   bottom: 14%;
   right: 7%;
-  background-color: var(--color-pine-mid);
+  background-color: var(--color-gold-warm);
   transform: rotate(-30deg);
 }
 
@@ -448,8 +516,8 @@ ul {
   position: absolute;
   width: 24px;
   height: 24px;
-  color: var(--color-gold-accent);
-  opacity: 0.55;
+  color: var(--color-gold-champagne);
+  opacity: 0.45;
 }
 
 .decor-snowflake-1 {
@@ -463,7 +531,7 @@ ul {
   left: 48%;
   width: 18px;
   height: 18px;
-  color: var(--color-pine-mid);
+  color: var(--color-gold-warm);
   transform: rotate(16deg);
 }
 
@@ -483,16 +551,17 @@ ul {
 .hero-title {
   font-size: clamp(3rem, 7vw, 4.75rem);
   font-weight: 700;
-  color: var(--color-red-primary);
+  color: var(--color-gold-warm);
   letter-spacing: -0.02em;
   line-height: 1.05;
+  text-shadow: 0 4px 24px var(--color-fairy-halo);
 }
 
 .hero-tagline {
   margin-top: 0.4rem;
   font-size: 1.05rem;
   font-weight: 500;
-  color: var(--color-text-muted);
+  color: var(--color-gold-champagne);
   letter-spacing: 0.01em;
 }
 
@@ -500,7 +569,7 @@ ul {
   margin-top: 1.5rem;
   font-size: clamp(1.65rem, 3vw, 2.35rem);
   font-weight: 600;
-  color: var(--color-text-main);
+  color: var(--color-text-cream);
   text-wrap: balance;
 }
 
@@ -520,14 +589,17 @@ ul {
   justify-content: center;
 }
 
+/* Keep hero illustration on a light cream card so SVG remains readable */
 .hero-card-frame {
   width: 100%;
   max-width: 360px;
   padding: 1.25rem;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border-warm);
+  background-color: var(--color-cream-card);
+  border: 1.5px solid var(--color-gold-border);
   border-radius: var(--radius-lg);
-  box-shadow: 0 18px 36px var(--color-shadow);
+  box-shadow:
+    0 0 36px var(--color-fairy-halo),
+    0 18px 36px var(--color-shadow-strong);
 }
 
 .hero-illustration {
@@ -564,8 +636,28 @@ ul {
 
 /* ==================== 3. MENU SECTION ==================== */
 .menu-section {
+  position: relative;
   padding: 5rem 0;
-  background-color: var(--color-bg-cream);
+  background: linear-gradient(180deg, var(--color-bg-indigo) 0%, var(--color-bg-plum) 100%);
+}
+
+/* Subtle twinkling fairy lights across evening menu section */
+.menu-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, var(--color-fairy-b) 1.2px, transparent 2.8px),
+    radial-gradient(circle, var(--color-fairy-a) 1.4px, transparent 3px);
+  background-size: 260px 230px, 340px 290px;
+  background-position: 30px 40px, 160px 110px;
+  animation: fairy-twinkle 5s ease-in-out infinite;
+}
+
+.menu-section .container {
+  position: relative;
+  z-index: 1;
 }
 
 .menu-grid {
@@ -579,20 +671,27 @@ ul {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  min-width: 0;
   padding: 1.5rem;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border-warm);
+  background-color: var(--color-surface-dark);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-gold-border);
   border-radius: var(--radius-md);
-  box-shadow: 0 10px 24px var(--color-shadow);
+  box-shadow: 0 12px 28px var(--color-shadow);
   transition:
     transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 240ms ease,
+    border-color 240ms ease,
     opacity 500ms ease;
 }
 
 .menu-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 30px var(--color-shadow-strong);
+  border-color: var(--color-gold-warm);
+  box-shadow:
+    0 0 22px var(--color-fairy-halo),
+    0 16px 32px var(--color-shadow-strong);
 }
 
 .deal-ribbon {
@@ -601,8 +700,9 @@ ul {
   right: 1.15rem;
   padding: 0.2rem 0.65rem;
   border-radius: var(--radius-pill);
-  background-color: var(--color-red-primary);
-  color: var(--color-text-light);
+  background-color: var(--color-burgundy);
+  border: 1px solid var(--color-gold-border);
+  color: var(--color-text-cream);
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 600;
@@ -615,9 +715,9 @@ ul {
   right: 1.15rem;
   padding: 0.16rem 0.6rem;
   border-radius: var(--radius-pill);
-  background-color: var(--color-gold-soft);
-  border: 1px solid var(--color-gold-accent);
-  color: var(--color-gold-deep);
+  background-color: var(--color-gold-champagne);
+  border: 1px solid var(--color-gold-warm);
+  color: var(--color-text-dark);
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 700;
@@ -634,12 +734,15 @@ ul {
   transform: translateY(0);
 }
 
+/* Keep menu icons on a light cream circle so dark/colored SVGs stay readable */
 .menu-icon {
-  width: 64px;
-  height: 64px;
-  padding: 0.5rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-bg-pine-soft);
+  width: 68px;
+  height: 68px;
+  padding: 0.55rem;
+  border-radius: 50%;
+  background-color: var(--color-cream-card);
+  border: 1.5px solid var(--color-gold-border);
+  box-shadow: 0 4px 12px var(--color-shadow);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -655,25 +758,31 @@ ul {
   flex-direction: column;
   gap: 0.5rem;
   flex: 1;
+  min-width: 0;
 }
 
 .menu-card-top {
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.65rem;
+  gap: 0.4rem 0.65rem;
 }
 
 .menu-item-name {
   font-size: 1.18rem;
   font-weight: 600;
+  color: var(--color-text-cream);
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .price-group {
   display: inline-flex;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: 0.4rem;
-  flex-shrink: 0;
+  max-width: 100%;
 }
 
 .price-original {
@@ -689,8 +798,9 @@ ul {
   font-size: 1.08rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--color-red-primary);
-  background-color: var(--color-red-pale);
+  color: var(--color-gold-champagne);
+  background-color: var(--color-burgundy-soft);
+  border: 1px solid var(--color-gold-border);
   padding: 0.2rem 0.65rem;
   border-radius: var(--radius-pill);
   white-space: nowrap;
@@ -706,10 +816,12 @@ ul {
 .holiday-combo-banner {
   margin-top: 2.25rem;
   padding: 1.35rem 1.75rem;
-  background: linear-gradient(135deg, var(--color-gold-soft) 0%, var(--color-surface) 60%, var(--color-bg-pine-soft) 100%);
-  border: 1.5px solid var(--color-gold-accent);
+  background: linear-gradient(135deg, var(--color-surface-dark) 0%, var(--color-burgundy-soft) 55%, var(--color-surface-dark) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-gold-border);
   border-radius: var(--radius-md);
-  box-shadow: 0 12px 26px var(--color-shadow);
+  box-shadow: 0 14px 30px var(--color-shadow);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -738,7 +850,7 @@ ul {
   font-family: var(--font-display);
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--color-pine-deep);
+  color: var(--color-gold-warm);
   margin-bottom: 0.15rem;
 }
 
@@ -746,7 +858,7 @@ ul {
   font-family: var(--font-display);
   font-size: 1.22rem;
   font-weight: 600;
-  color: var(--color-text-main);
+  color: var(--color-text-cream);
 }
 
 .combo-cta {
@@ -756,9 +868,9 @@ ul {
 /* ==================== 4. ABOUT SECTION ==================== */
 .about-section {
   padding: 5rem 0;
-  background-color: var(--color-bg-pine-soft);
-  border-top: 1px solid var(--color-pine-border);
-  border-bottom: 1px solid var(--color-pine-border);
+  background: linear-gradient(160deg, var(--color-bg-plum-deep) 0%, var(--color-bg-plum) 100%);
+  border-top: 1px solid var(--color-gold-border);
+  border-bottom: 1px solid var(--color-gold-border);
 }
 
 .about-layout {
@@ -771,13 +883,19 @@ ul {
 .about-vignette {
   max-width: 280px;
   margin: 0 auto;
+  padding: 0.45rem;
+  border-radius: 32px;
+  background-color: var(--color-cream-card);
+  border: 1.5px solid var(--color-gold-border);
+  box-shadow:
+    0 0 28px var(--color-fairy-halo),
+    0 14px 28px var(--color-shadow);
 }
 
 .about-vignette svg {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 12px 24px var(--color-shadow));
 }
 
 .about-copy .section-title {
@@ -797,7 +915,7 @@ ul {
 /* ==================== 5. VISIT US SECTION ==================== */
 .visit-section {
   padding: 5rem 0;
-  background-color: var(--color-bg-cream);
+  background: linear-gradient(180deg, var(--color-bg-midnight) 0%, var(--color-bg-plum-deep) 100%);
 }
 
 .visit-grid {
@@ -810,10 +928,12 @@ ul {
 .visit-details-card,
 .contact-card {
   padding: 1.75rem;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border-warm);
+  background-color: var(--color-surface-dark);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-gold-border);
   border-radius: var(--radius-md);
-  box-shadow: 0 10px 24px var(--color-shadow);
+  box-shadow: 0 12px 28px var(--color-shadow);
 }
 
 .visit-details-card {
@@ -825,7 +945,7 @@ ul {
 .detail-heading {
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--color-red-primary);
+  color: var(--color-gold-warm);
   margin-bottom: 0.65rem;
 }
 
@@ -847,7 +967,7 @@ ul {
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 0.55rem;
-  border-bottom: 1px dashed var(--color-border-warm);
+  border-bottom: 1px dashed var(--color-gold-border);
   font-size: 0.98rem;
 }
 
@@ -858,7 +978,7 @@ ul {
 
 .hours-row dt {
   font-weight: 700;
-  color: var(--color-text-main);
+  color: var(--color-text-cream);
 }
 
 .hours-row dd {
@@ -872,9 +992,9 @@ ul {
   margin-top: 1rem;
   padding: 0.75rem 0.95rem;
   border-radius: var(--radius-sm);
-  background-color: var(--color-gold-soft);
-  border: 1px solid var(--color-gold-accent);
-  color: var(--color-text-main);
+  background-color: var(--color-burgundy-soft);
+  border: 1px solid var(--color-gold-border);
+  color: var(--color-text-cream);
   font-size: 0.93rem;
 }
 
@@ -893,7 +1013,7 @@ ul {
 .form-field label {
   font-weight: 700;
   font-size: 0.95rem;
-  color: var(--color-text-main);
+  color: var(--color-text-cream);
 }
 
 .form-field input,
@@ -903,18 +1023,24 @@ ul {
   font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 500;
-  color: var(--color-text-main);
-  background-color: var(--color-surface-tint);
-  border: 1.5px solid var(--color-border-warm);
+  color: var(--color-text-cream);
+  background-color: var(--color-input-bg);
+  border: 1.5px solid var(--color-gold-border);
   border-radius: var(--radius-sm);
-  transition: border-color 180ms ease, background-color 180ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--color-placeholder);
+  opacity: 1;
 }
 
 .form-field input:focus,
 .form-field textarea:focus {
   outline: none;
-  border-color: var(--color-red-primary);
-  background-color: var(--color-surface);
+  border-color: var(--color-gold-warm);
+  background-color: var(--color-input-focus);
   box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
@@ -931,25 +1057,26 @@ ul {
   min-height: 1.5em;
   font-weight: 700;
   font-size: 0.98rem;
-  color: var(--color-pine-deep);
+  color: var(--color-gold-champagne);
 }
 
 .form-status.is-error {
-  color: var(--color-red-primary);
+  color: var(--color-gold-warm);
 }
 
 .form-status.is-success {
   padding: 0.7rem 1rem;
   border-radius: var(--radius-sm);
-  background-color: var(--color-pine-soft);
-  color: var(--color-pine-deep);
+  background-color: var(--color-burgundy-soft);
+  border: 1px solid var(--color-gold-border);
+  color: var(--color-gold-champagne);
 }
 
 /* ==================== 6. FOOTER ==================== */
 .site-footer {
   padding: 2rem 0;
-  background-color: var(--color-bg-pine-soft);
-  border-top: 1px solid var(--color-pine-border);
+  background-color: var(--color-bg-plum-deep);
+  border-top: 1px solid var(--color-gold-border);
 }
 
 .footer-inner {
@@ -969,9 +1096,9 @@ ul {
   display: inline-block;
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-pill);
-  background-color: var(--color-gold-soft);
-  border: 1px solid var(--color-gold-accent);
-  color: var(--color-gold-deep);
+  background-color: var(--color-burgundy-soft);
+  border: 1px solid var(--color-gold-border);
+  color: var(--color-gold-champagne);
   font-family: var(--font-display);
   font-size: 0.85rem;
   font-weight: 600;
@@ -993,8 +1120,9 @@ ul {
   font-family: var(--font-display);
   font-size: 1.08rem;
   font-weight: 700;
-  color: var(--color-red-primary);
-  background-color: var(--color-red-pale);
+  color: var(--color-gold-champagne);
+  background-color: var(--color-burgundy-soft);
+  border: 1px solid var(--color-gold-border);
   padding: 0.2rem 0.65rem;
   border-radius: var(--radius-pill);
   text-decoration: none;
@@ -1083,6 +1211,12 @@ ul {
 
   .snow-canvas {
     display: none;
+  }
+
+  .hero-section::before,
+  .hero-section::after,
+  .menu-section::before {
+    animation: none;
   }
 
   .steam-curl {
